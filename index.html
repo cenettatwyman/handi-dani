@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handi Dani | Home. Hair. Hands.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --turquoise: #2EC4C4;
+    --turquoise-dark: #1a9999;
+    --turquoise-light: #7de8e8;
+    --pink: #FF2D87;
+    --pink-light: #ff6aac;
+    --black: #0d0d0d;
+    --white: #ffffff;
+    --cream: #fafaf8;
+    --gray: #f4f4f0;
+    --text-dark: #1a1a1a;
+    --text-mid: #555;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(13,13,13,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    border-bottom: 1px solid rgba(46,196,196,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--turquoise); font-family: 'Dancing Script', cursive; }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--turquoise); }
+  .nav-cta {
+    background: var(--turquoise);
+    color: var(--black) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--turquoise-light) !important; color: var(--black) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 70px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(46,196,196,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(255,45,135,0.08) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    padding: 0 6%; max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(46,196,196,0.12);
+    border: 1px solid rgba(46,196,196,0.3);
+    color: var(--turquoise);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow::before { content: '✦'; font-size: 0.7rem; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1.0;
+    color: var(--white);
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title .script {
+    font-family: 'Dancing Script', cursive;
+    color: var(--turquoise);
+    font-size: clamp(4rem, 9vw, 8rem);
+    display: block;
+    line-height: 1.1;
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 1.5rem 0 1rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-tagline span { color: var(--turquoise); }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-desc em { color: rgba(255,255,255,0.85); font-style: italic; }
+  .hero-buttons {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--turquoise);
+    color: var(--black);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--turquoise-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(46,196,196,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-outline:hover { border-color: var(--turquoise); color: var(--turquoise); }
+  .btn-pink {
+    background: var(--pink);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: none; cursor: pointer;
+  }
+  .btn-pink:hover { background: var(--pink-light); transform: translateY(-2px); }
+
+  /* pillars bar */
+  .hero-pillars {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 5rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .pillar {
+    padding: 2rem 6%;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+  .pillar:last-child { border-right: none; }
+  .pillar:hover { background: rgba(46,196,196,0.05); }
+  .pillar-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .pillar-sub { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 6rem 6%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--turquoise);
+    margin-bottom: 1rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--turquoise);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 400; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-body {
+    font-size: 1.05rem; color: var(--text-mid);
+    line-height: 1.8; max-width: 580px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--black);
+    border-radius: 20px;
+    padding: 3rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(46,196,196,0.2), transparent 70%);
+  }
+  .about-card-crown {
+    font-size: 3rem; margin-bottom: 1rem;
+  }
+  .about-card-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; font-style: italic;
+    line-height: 1.4; margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  .about-card-quote strong { color: var(--turquoise); font-style: normal; }
+  .about-card-name {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .about-badge {
+    position: absolute; bottom: -16px; right: 2rem;
+    background: var(--pink);
+    color: var(--white);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .about-values { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .value-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-radius: 12px;
+    border-left: 3px solid var(--turquoise);
+    transition: transform 0.2s;
+  }
+  .value-item:hover { transform: translateX(4px); }
+  .value-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .value-text h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .value-text p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--white); }
+  .services-intro {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
+  }
+  .service-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    border: 1.5px solid #e0e0e0;
+    background: transparent;
+    font-size: 0.83rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-mid);
+  }
+  .tab-btn.active {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+  .tab-btn:hover:not(.active) { border-color: var(--turquoise); color: var(--turquoise); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .service-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ebebeb;
+    transition: all 0.3s;
+    background: var(--white);
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-color: var(--turquoise); }
+  .service-card-header {
+    padding: 2rem;
+    background: var(--black);
+    color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .service-card-header.pink { background: var(--pink); }
+  .service-card-header.teal { background: var(--turquoise-dark); }
+  .service-card-header::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -10px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .service-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; }
+  .service-tagline { font-size: 0.8rem; opacity: 0.75; margin-top: 0.2rem; }
+  .service-body { padding: 1.5rem 2rem; }
+  .service-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .service-list li {
+    font-size: 0.88rem; color: var(--text-mid);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .service-list li::before { content: '✓'; color: var(--turquoise); font-weight: 600; flex-shrink: 0; }
+  .service-price {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .service-price strong { color: var(--black); font-size: 0.9rem; }
+
+  /* ─── SHOP ─── */
+  #shop { background: var(--gray); }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .shop-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid #ebebeb;
+    transition: all 0.3s;
+  }
+  .shop-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .shop-card-top {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--black) 0%, #2a2a2a 100%);
+    position: relative; overflow: hidden;
+  }
+  .shop-card-top.teal-bg { background: linear-gradient(135deg, var(--turquoise-dark), var(--turquoise)); }
+  .shop-card-top.pink-bg { background: linear-gradient(135deg, #c4006b, var(--pink)); }
+  .shop-card-body { padding: 1.5rem; }
+  .shop-card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .shop-card-body p { font-size: 0.84rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1.2rem; }
+  .coming-tag {
+    display: inline-block;
+    background: rgba(46,196,196,0.1);
+    color: var(--turquoise-dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    border: 1px solid rgba(46,196,196,0.2);
+  }
+
+  /* ─── BOOKING ─── */
+  #booking {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+  }
+  #booking .section-title { color: var(--white); }
+  .booking-inner { max-width: 700px; margin: 0 auto; }
+  .booking-notice {
+    background: rgba(46,196,196,0.12);
+    border: 1px solid rgba(46,196,196,0.25);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+  }
+  .booking-notice strong { color: var(--turquoise); }
+  .booking-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin: 2.5rem 0;
+    text-align: left;
+  }
+  .booking-step {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .booking-step:hover { border-color: rgba(46,196,196,0.4); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--turquoise);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .step-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .step-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .booking-cta { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid #ebebeb;
+  }
+  .contact-item-icon {
+    width: 42px; height: 42px;
+    background: var(--black);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .contact-item-text p, .contact-item-text a {
+    font-size: 0.88rem; color: var(--text-mid);
+    text-decoration: none; line-height: 1.4;
+  }
+  .contact-item-text a:hover { color: var(--turquoise); }
+  .social-row {
+    display: flex; gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .social-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid;
+  }
+  .social-fb { color: #1877f2; border-color: #1877f2; }
+  .social-fb:hover { background: #1877f2; color: var(--white); }
+  .social-ig { color: #e4405f; border-color: #e4405f; }
+  .social-ig:hover { background: #e4405f; color: var(--white); }
+  .social-tt { color: var(--black); border-color: var(--black); }
+  .social-tt:hover { background: var(--black); color: var(--white); }
+
+  /* Contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-dark); letter-spacing: 0.05em; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+    color: var(--text-dark);
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--turquoise); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; padding: 1rem;
+    background: var(--turquoise);
+    color: var(--black);
+    border: none; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+    letter-spacing: 0.04em;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--turquoise-light); box-shadow: 0 6px 20px rgba(46,196,196,0.4); }
+  .form-success {
+    display: none;
+    background: rgba(46,196,196,0.1);
+    border: 1px solid rgba(46,196,196,0.3);
+    color: var(--turquoise-dark);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 6%;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--turquoise); font-family: 'Dancing Script', cursive; }
+  .footer-tagline {
+    font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 2rem; color: rgba(255,255,255,0.3);
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 2rem;
+    list-style: none; margin-bottom: 2rem; flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none; font-size: 0.82rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--turquoise); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1.5rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+  }
+  .footer-bottom a { color: var(--turquoise); text-decoration: none; }
+
+  /* ─── FLOATING CTA ─── */
+  .float-book {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+    background: var(--pink);
+    color: var(--white);
+    padding: 0.85rem 1.5rem;
+    border-radius: 100px;
+    font-weight: 600; font-size: 0.88rem;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(255,45,135,0.5);
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.5rem;
+    animation: pulse 3s ease infinite;
+  }
+  .float-book:hover { background: var(--pink-light); transform: scale(1.04); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(255,45,135,0.5); }
+    50% { box-shadow: 0 6px 36px rgba(255,45,135,0.7); }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; flex-direction: column; gap: 0; }
+    .nav-links.open {
+      display: flex;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: rgba(13,13,13,0.98);
+      padding: 1rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-links.open li { padding: 0; }
+    .nav-links.open a {
+      display: block;
+      padding: 1rem 6%;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-cta { border-radius: 0 !important; }
+    .hamburger { display: flex; }
+    nav { position: relative; }
+
+    .hero-pillars { grid-template-columns: 1fr; }
+    .pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .pillar:last-child { border-bottom: none; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .shop-grid { grid-template-columns: 1fr; }
+    .booking-steps { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 4rem 5%; }
+    .services-intro { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* mobile nav fixed */
+  @media (max-width: 900px) {
+    nav { position: fixed; }
+    nav .nav-links.open { position: fixed; top: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Handi <span>Dani</span></div>
+  <ul class="nav-links" id="navMenu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#booking">Booking</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Talladega & Surrounding Alabama</div>
+    <h1 class="hero-title">
+      Handi
+      <span class="script">Dani</span>
+    </h1>
+    <p class="hero-tagline"><span>Home</span> &nbsp;·&nbsp; <span>Hair</span> &nbsp;·&nbsp; <span>Hands</span></p>
+    <p class="hero-desc">
+      <em>Helping women and families stay clean, confident, and cared for</em> — one home, one head, and one set of hands at a time.
+    </p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">✦ Book Consultation</a>
+      <a href="#services" class="btn-outline">View Services →</a>
+      <a href="https://m.me/talladegadiva" target="_blank" class="btn-pink">💬 Message Me</a>
+    </div>
+  </div>
+  <div class="hero-pillars">
+    <div class="pillar">
+      <div class="pillar-icon">🏠</div>
+      <div class="pillar-title">Home</div>
+      <div class="pillar-sub">Washer & dryer repair, deep cleaning, laundry pickup & fold</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">👑</div>
+      <div class="pillar-title">Hair</div>
+      <div class="pillar-sub">Natural hair care, scalp treatments, locs, braids, cuts & color</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">💅</div>
+      <div class="pillar-title">Hands</div>
+      <div class="pillar-sub">Pedicures, manicures, gel, custom press-ons & nail products</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-crown">👑</div>
+          <p class="about-card-quote">
+            "I'm not a cleaner —<br><strong>I'm a House Manager.</strong>"
+          </p>
+          <div class="about-card-name">— Danielle Reynolds, Handi Dani</div>
+          <div class="about-badge">Faith · Family · Service</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">About Handi Dani</div>
+        <h2 class="section-title">More than a service. A ministry of care.</h2>
+        <p class="section-body">
+          Handi Dani was built for women and families who deserve to feel maintained, confident, and cared for — without breaking the bank. Based in Talladega, Alabama, I bring luxury-level convenience right to your home, offering affordable, faith-centered services in three key areas of everyday life.
+        </p>
+        <div class="about-values">
+          <div class="value-item reveal">
+            <div class="value-icon">🏡</div>
+            <div class="value-text">
+              <h4>Your House Manager</h4>
+              <p>Think of me as the person who keeps your home and family running — not just a one-time visit.</p>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon">✨</div>
+            <div class="value-text">
+              <h4>Mobile + In-Home Luxury</h4>
+              <p>Salon and service quality without the salon price. I come to you, on your schedule.</p>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon">🤝</div>
+            <div class="value-text">
+              <h4>Structured & Reliable</h4>
+              <p>Consistent, family-focused, and faith-grounded in every service I provide.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-intro">
+      <div>
+        <div class="section-label">What I Offer</div>
+        <h2 class="section-title">Services Built Around You</h2>
+        <p class="section-body">Affordable & accessible services for women & children. All services begin with a free consultation.</p>
+      </div>
+      <div class="service-tabs">
+        <button class="tab-btn active" onclick="filterServices('all', this)">All Services</button>
+        <button class="tab-btn" onclick="filterServices('home', this)">Home</button>
+        <button class="tab-btn" onclick="filterServices('hair', this)">Hair</button>
+        <button class="tab-btn" onclick="filterServices('hands', this)">Hands</button>
+      </div>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- HOME -->
+      <div class="service-card reveal" data-cat="home">
+        <div class="service-card-header">
+          <div class="service-icon">🏠</div>
+          <div class="service-name">Home Services</div>
+          <div class="service-tagline">Repairs · Cleaning · Laundry</div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>Washer & Dryer Repair</li>
+            <li>Deep Cleaning (as needed)</li>
+            <li>Laundry Pickup & Drop-Off</li>
+            <li>Laundry Fold Service</li>
+          </ul>
+          <div class="service-price">
+            Starting at <strong>$35</strong> · Repairs from <strong>$75–$150</strong>
+          </div>
+        </div>
+      </div>
+      <!-- HAIR -->
+      <div class="service-card reveal" data-cat="hair">
+        <div class="service-card-header teal">
+          <div class="service-icon">💆🏾‍♀️</div>
+          <div class="service-name">Master Cosmetology</div>
+          <div class="service-tagline">Natural · Locs · Chemical · Cuts</div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>Luxury Scalp Treatments</li>
+            <li>Natural Hair & Trichology Care</li>
+            <li>Braids, Locs & Maintenance</li>
+            <li>Chemical Services (relaxer, color)</li>
+            <li>Cuts & Styling</li>
+          </ul>
+          <div class="service-price">
+            Hair services starting at <strong>$35–$100+</strong>
+          </div>
+        </div>
+      </div>
+      <!-- HANDS -->
+      <div class="service-card reveal" data-cat="hands">
+        <div class="service-card-header pink">
+          <div class="service-icon">💅</div>
+          <div class="service-name">Hand Services</div>
+          <div class="service-tagline">Nails · Manicures · Pedicures</div>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>Old-School Pedicures</li>
+            <li>Manicures</li>
+            <li>Gel Polish</li>
+            <li>Custom Press-On Nails</li>
+            <li>Nail Product Sales</li>
+          </ul>
+          <div class="service-price">
+            Starting at <strong>$15–$35+</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faith note -->
+    <div style="margin-top:3rem; padding:2rem; background:var(--black); border-radius:16px; text-align:center; color:var(--white);">
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-style:italic; color:rgba(255,255,255,0.85);">
+        "Prices are set intentionally low to build clientele, refine skill, and expand service reach."
+      </p>
+      <p style="font-size:0.82rem; color:var(--turquoise); margin-top:0.6rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;">
+        ✦ Free Consultation Available ✦
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-inner">
+    <div class="section-label">Handi Dani Shop</div>
+    <h2 class="section-title">Bundles & Products</h2>
+    <p class="section-body">Convenient bundles designed to make your life easier. More products coming soon!</p>
+    <div class="shop-grid">
+      <div class="shop-card reveal">
+        <div class="shop-card-top">🧺</div>
+        <div class="shop-card-body">
+          <h3>Laundry Bundle</h3>
+          <p>Pickup, wash, fold & drop-off. Clean laundry without lifting a finger.</p>
+          <span class="coming-tag">Available — Book to Order</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <div class="shop-card-top teal-bg">💆🏾‍♀️</div>
+        <div class="shop-card-body">
+          <h3>Hair Care Bundle</h3>
+          <p>Scalp treatment + style service bundled for maximum care and savings.</p>
+          <span class="coming-tag">Available — Book to Order</span>
+        </div>
+      </div>
+      <div class="shop-card reveal">
+        <div class="shop-card-top pink-bg">💅</div>
+        <div class="shop-card-body">
+          <h3>Press-On Nails</h3>
+          <p>Custom-crafted press-on nails and nail care products available for purchase.</p>
+          <span class="coming-tag">Available — DM to Order</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#contact" class="btn-primary">Inquire About Bundles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="booking-inner">
+      <div class="section-label" style="justify-content:center; color:var(--turquoise);">
+        Schedule Your Visit
+      </div>
+      <h2 class="section-title" style="color:var(--white);">Ready to Get Started?</h2>
+      <p style="color:rgba(255,255,255,0.6); font-size:1rem; line-height:1.7; margin-bottom:1rem;">
+        All services begin with a free consultation so I can understand your needs and create the best plan for you and your family.
+      </p>
+      <div class="booking-notice">
+        <strong>⚠️ Consultation Required Before Service</strong><br>
+        All new clients must complete a free consultation before booking any paid service. This ensures I can serve you at the highest level possible.
+      </div>
+      <div class="booking-steps">
+        <div class="booking-step reveal">
+          <div class="step-num">01</div>
+          <div class="step-title">Book Free Consultation</div>
+          <div class="step-desc">Reach out via the form, Facebook Messenger, or tap the button below to start.</div>
+        </div>
+        <div class="booking-step reveal">
+          <div class="step-num">02</div>
+          <div class="step-title">We Connect & Plan</div>
+          <div class="step-desc">We'll discuss your needs, schedule, and determine which services are the right fit.</div>
+        </div>
+        <div class="booking-step reveal">
+          <div class="step-num">03</div>
+          <div class="step-title">Service Day!</div>
+          <div class="step-desc">I come to you — in-home, on your schedule, with everything needed to serve you well.</div>
+        </div>
+      </div>
+      <div class="booking-cta">
+        <a href="https://squareup.com" target="_blank" class="btn-primary">📅 Book via Square</a>
+        <a href="https://m.me/talladegadiva" target="_blank" class="btn-outline">💬 Message on Facebook</a>
+      </div>
+      <p style="margin-top:1.5rem; font-size:0.8rem; color:rgba(255,255,255,0.35); text-align:center;">
+        CashApp: $LOVE REYGANG &nbsp;·&nbsp; Address: 104 East St. N, Talladega, AL
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-body" style="margin-bottom:2rem;">Have questions? Ready to book? I'd love to hear from you. Reach out through the form or connect on social media for a faster response.</p>
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <h4>Location</h4>
+              <p>104 East St. N, Talladega, AL<br>Serving Talladega & surrounding Alabama</p>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <h4>Email</h4>
+              <a href="mailto:daniellereynolds@gmail.com">daniellereynolds@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-item-icon">💬</div>
+            <div class="contact-item-text">
+              <h4>Social & Connect</h4>
+              <p style="margin-bottom:0.8rem;">For the fastest response, message on Facebook.</p>
+              <div class="social-row">
+                <a href="https://facebook.com/talladegadiva" target="_blank" class="social-btn social-fb">f Facebook</a>
+                <a href="https://instagram.com" target="_blank" class="social-btn social-ig">📷 IG</a>
+                <a href="https://tiktok.com" target="_blank" class="social-btn social-tt">♪ TikTok</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--white); border-radius:20px; padding:2.5rem; border:1px solid #ebebeb;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; margin-bottom:0.3rem;">Send a Message</h3>
+          <p style="font-size:0.85rem; color:var(--text-mid); margin-bottom:1.5rem;">I'll get back to you as soon as possible.</p>
+          <form class="contact-form" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Your first name" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Your last name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="(205) 000-0000">
+            </div>
+            <div class="form-group">
+              <label>Service Interest</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>Home Services</option>
+                <option>Hair / Cosmetology</option>
+                <option>Hand Services / Nails</option>
+                <option>Bundles / Shop</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell me how I can help you..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message ✦</button>
+            <div class="form-success" id="formSuccess">
+              ✅ Message sent! I'll be in touch soon. For faster response, message on Facebook.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Handi <span>Dani</span></div>
+  <div class="footer-tagline">Home · Hair · Hands</div>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#booking">Booking</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-bottom">
+    <p>© 2025 Handi Dani · Danielle Reynolds · Talladega, Alabama</p>
+    <p style="margin-top:0.5rem;">CashApp: <a href="#">$LOVE REYGANG</a> · Facebook: <a href="https://facebook.com/talladegadiva" target="_blank">Talladega Diva</a></p>
+    <p style="margin-top:0.5rem; font-style:italic; color:rgba(255,255,255,0.15);">"Helping women and families stay clean, confident, and cared for."</p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTON -->
+<a href="#booking" class="float-book">📅 Book Free Consult</a>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('open');
+  }
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navMenu').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Service filter
+  function filterServices(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.service-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Form submit
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    e.target.querySelectorAll('input,textarea,select,button[type=submit]').forEach(el => el.disabled = true);
+  }
+
+  // Active nav highlight
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const scrollY = window.scrollY + 100;
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (link) {
+        if (scrollY >= top && scrollY < top + height) {
+          link.style.color = 'var(--turquoise)';
+        } else {
+          link.style.color = '';
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
